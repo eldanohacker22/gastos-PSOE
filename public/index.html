@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gastos en el Exterior</title>
+  <meta name="description" content="Recopilación con fuentes de partidas de cooperación internacional y ayuda exterior aprobadas por el Gobierno de España (dic. 2022 – nov. 2026): por día, por importe y totales.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191919'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23f2a600' font-family='Arial' font-weight='700'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="kicker">Cooperación internacional · Gobierno de España · 2022 – 2026</p>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">◐</button>
+      </div>
+      <h1>¿En qué se ha gastado el Gobierno el dinero fuera de España?</h1>
+      <p class="lede">Lista de partidas de cooperación y ayuda exterior aprobadas en los últimos cuatro años: el agua «con enfoque de género» de Suchitoto, la ganadería «resiliente y baja en emisiones» de El Salvador, el carril bici de Dakar… y todo lo demás que hemos podido documentar, cada una con su fuente.</p>
+
+      <div class="kpis" aria-live="polite">
+        <div class="kpi kpi-main">
+          <span class="kpi-label">Total recopilado</span>
+          <span class="kpi-value" id="kpiTotal">—</span>
+          <span class="kpi-sub" id="kpiTotalSub"></span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Partidas</span>
+          <span class="kpi-value" id="kpiCount">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Países / destinos</span>
+          <span class="kpi-value" id="kpiCountries">—</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Días con aprobaciones</span>
+          <span class="kpi-value" id="kpiDays">—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="abascal" aria-labelledby="abascalTitle">
+      <div class="section-head">
+        <h2 id="abascalTitle">Lo que citó Abascal en el debate</h2>
+        <p class="muted">Partidas mencionadas por Santiago Abascal y dirigentes de Vox como ejemplos de gasto del Gobierno en el exterior.</p>
+      </div>
+      <div id="vozCards" class="cards"></div>
+    </section>
+
+    <section class="controls" aria-label="Filtros">
+      <div class="control search">
+        <label for="q">Buscar</label>
+        <input id="q" type="search" placeholder="Suchitoto, género, Senegal, UNRWA…" autocomplete="off">
+      </div>
+      <div class="control">
+        <label for="fYear">Año</label>
+        <select id="fYear"><option value="">Todos</option></select>
+      </div>
+      <div class="control">
+        <label for="fCat">Temática</label>
+        <select id="fCat"><option value="">Todas</option></select>
+      </div>
+      <div class="control">
+        <label for="fRegion">Región</label>
+        <select id="fRegion"><option value="">Todas</option></select>
+      </div>
+      <div class="control">
+        <label for="fInst">Instrumento</label>
+        <select id="fInst"><option value="">Todos</option></select>
+      </div>
+      <label class="check">
+        <input id="fVox" type="checkbox"> Solo las citadas por Vox
+      </label>
+      <label class="check">
+        <input id="fComp" type="checkbox"> Incluir anuncios y compromisos no aprobados
+      </label>
+      <button id="reset" class="btn-link" type="button">Quitar filtros</button>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Vistas">
+      <button role="tab" class="tab" id="tab-dia" aria-controls="view-dia" aria-selected="true">Por día</button>
+      <button role="tab" class="tab" id="tab-importe" aria-controls="view-importe" aria-selected="false">Mayor importe</button>
+      <button role="tab" class="tab" id="tab-total" aria-controls="view-total" aria-selected="false">Línea total</button>
+    </nav>
+
+    <section id="view-dia" class="view" role="tabpanel" aria-labelledby="tab-dia">
+      <div class="view-head">
+        <p class="muted" id="diaInfo"></p>
+        <div class="seg" role="group" aria-label="Orden">
+          <button type="button" data-order="desc" class="on">Más recientes</button>
+          <button type="button" data-order="asc">Más antiguas</button>
+        </div>
+      </div>
+      <div id="diaList"></div>
+    </section>
+
+    <section id="view-importe" class="view" role="tabpanel" aria-labelledby="tab-importe" hidden>
+      <div class="view-head">
+        <p class="muted" id="impInfo"></p>
+        <button id="csv" type="button" class="btn">Descargar CSV</button>
+      </div>
+      <ol id="impList" class="rank"></ol>
+    </section>
+
+    <section id="view-total" class="view" role="tabpanel" aria-labelledby="tab-total" hidden>
+      <figure class="chart-card">
+        <figcaption>
+          <h3>Gasto acumulado</h3>
+          <p class="muted">Suma de todas las partidas recopiladas, en el orden en que se aprobaron. <span id="lineNote"></span></p>
+        </figcaption>
+        <div id="lineChart" class="line-chart"></div>
+      </figure>
+      <div class="grid2">
+        <figure class="chart-card"><figcaption><h3>Por año</h3></figcaption><div id="barYear" class="bars"></div></figure>
+        <figure class="chart-card"><figcaption><h3>Por temática</h3><p class="muted">Pulsa una barra para filtrar.</p></figcaption><div id="barCat" class="bars"></div></figure>
+        <figure class="chart-card"><figcaption><h3>Países que más reciben</h3><p class="muted">Top 12. Pulsa para filtrar.</p></figcaption><div id="barCountry" class="bars"></div></figure>
+        <figure class="chart-card"><figcaption><h3>Por instrumento</h3></figcaption><div id="barInst" class="bars"></div></figure>
+      </div>
+    </section>
+
+    <section class="method" aria-labelledby="metTitle">
+      <h2 id="metTitle">Cómo se ha hecho</h2>
+      <p>Es una <strong>recopilación</strong>, no el listado oficial completo: cada partida procede de una fuente pública enlazada (referencias del Consejo de Ministros, AECID, BOE, Fondo de Cooperación para Agua y Saneamiento o prensa que cita esos documentos). La fecha es la de aprobación o concesión; cuando solo se conoce el mes aparece marcada como aproximada (≈). Los importes son la aportación española en euros. Sumar partidas de naturaleza distinta (subvenciones, préstamos FONPRODE/FEDES que se devuelven, contribuciones a organismos de la ONU) da una idea del volumen, no un gasto presupuestario exacto.</p>
+      <p>Los <strong>anuncios y compromisos plurianuales</strong> (por ejemplo, los 1.540 M€ prometidos en la conferencia de Sevilla de 2025 o los 180 M€ del marco con Senegal 2024-2028) no son gasto aprobado y por eso no se suman salvo que actives la casilla «Incluir anuncios y compromisos». Algunas partidas citadas en el debate no tienen todavía fecha de aprobación confirmada y aparecen al final de la vista por día; sus importes son los que dio Vox.</p>
+      <p>La relación exhaustiva de subvenciones está en la <a href="https://www.infosubvenciones.es/bdnstrans/GE/es/concesiones" target="_blank" rel="noopener">Base de Datos Nacional de Subvenciones</a>, en el portal de datos de la <a href="https://datos.aecid.es/" target="_blank" rel="noopener">AECID</a> y en las <a href="https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/index.aspx" target="_blank" rel="noopener">referencias del Consejo de Ministros</a>.</p>
+      <p class="muted small" id="updated"></p>
+    </section>
+  </main>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

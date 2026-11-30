@@ -1,0 +1,21 @@
+{
+  "_doc": "Ajustes manuales aplicados por scripts/build_data.py. Cada partida se identifica por fecha + importe + pais.",
+  "eliminar_duplicados": [
+    {"fecha": "2023-07-03", "importe": 4299694.6, "pais": "Honduras", "motivo": "Mismo programa FCAS que el aprobado en Consejo de Ministros el 30-10-2023"},
+    {"fecha": "2023-07-03", "importe": 1800000, "pais": "Guatemala", "motivo": "Mismo programa FCAS que el aprobado en Consejo de Ministros el 30-10-2023"},
+    {"fecha": "2024-12-01", "importe": 19200000, "pais": "Ecuador", "motivo": "Mismo crédito a la EMAPAG de Guayaquil del 23-12-2024"},
+    {"fecha": "2026-05-04", "importe": 4800000, "pais": "Ecuador", "motivo": "Aprobación del Comité del FCAS del mismo programa de Portoviejo autorizado después por el Consejo de Ministros"},
+    {"fecha": "2024-10-31", "importe": 25000000, "pais": "Multilateral", "motivo": "Anuncio en el G20; la autorización formal es la del 15-04-2025"}
+  ],
+  "compromisos": [
+    {"fecha": "2023-07-25", "importe": 170000000, "pais": null, "motivo": "Reprogramación de compromisos plurianuales pendientes, no gasto nuevo"},
+    {"fecha": "2023-09-20", "importe": 20000000, "pais": null, "motivo": "Compromiso anunciado en la ONU"},
+    {"fecha": "2024-02-08", "importe": 60000000, "pais": "Mauritania", "motivo": "Anuncio de cuatro años"},
+    {"fecha": "2024-02-08", "importe": 50000000, "pais": "Mauritania", "motivo": "Financiación concesional anunciada"},
+    {"fecha": "2024-08-29", "importe": 180000000, "pais": "Senegal", "motivo": "Dotación prevista 2024-2028 del Marco de Asociación País"},
+    {"fecha": "2025-01-01", "importe": 45000000, "pais": null, "motivo": "Previsión presupuestaria del Plan Estratégico de Subvenciones"},
+    {"fecha": "2025-07-02", "importe": 725000000, "pais": null, "motivo": "Compromiso 2025-2027 anunciado en la conferencia de Sevilla (FfD4)"},
+    {"fecha": "2025-07-02", "importe": 500000000, "pais": null, "motivo": "Compromiso 2025-2027 anunciado en la conferencia de Sevilla (FfD4)"},
+    {"fecha": "2025-07-02", "importe": 315000000, "pais": null, "motivo": "Compromiso 2025-2027 anunciado en la conferencia de Sevilla (FfD4)"}
+  ]
+}
